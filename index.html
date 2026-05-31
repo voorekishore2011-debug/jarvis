@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #000;
+    color: #00d4ff;
+    font-family: 'Courier New', monospace;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+  }
+  .header {
+    margin-top: 20px;
+    font-size: 22px;
+    letter-spacing: 8px;
+    color: #00d4ff;
+    text-shadow: 0 0 20px #00d4ff;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  .arc-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 20px auto;
+  }
+  .arc {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    animation: rotate 3s linear infinite;
+  }
+  .arc1 {
+    width: 200px; height: 200px;
+    border-top-color: #00d4ff;
+    border-right-color: #00d4ff;
+    animation-duration: 3s;
+  }
+  .arc2 {
+    width: 160px; height: 160px;
+    top: 20px; left: 20px;
+    border-bottom-color: #0066ff;
+    border-left-color: #0066ff;
+    animation-duration: 2s;
+    animation-direction: reverse;
+  }
+  .arc3 {
+    width: 120px; height: 120px;
+    top: 40px; left: 40px;
+    border-top-color: #00ffcc;
+    animation-duration: 1.5s;
+  }
+  .center-dot {
+    position: absolute;
+    width: 40px; height: 40px;
+    top: 80px; left: 80px;
+    background: radial-gradient(circle, #00d4ff, #0066ff);
+    border-radius: 50%;
+    box-shadow: 0 0 30px #00d4ff;
+  }
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .status {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #00ffcc;
+    margin-bottom: 10px;
+  }
+  #chat-box {
+    width: 92%;
+    height: 220px;
+    overflow-y: auto;
+    background: rgba(0, 212, 255, 0.05);
+    border: 1px solid #00d4ff33;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .msg-jarvis { color: #00d4ff; margin: 6px 0; }
+  .msg-user { color: #ffffff; margin: 6px 0; text-align: right; }
+  .input-area {
+    width: 92%;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  #user-input {
+    flex: 1;
+    background: #000;
+    border: 1px solid #00d4ff;
+    color: #00d4ff;
+    padding: 10px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    outline: none;
+  }
+  .btn {
+    background: transparent;
+    border: 1px solid #00d4ff;
+    color: #00d4ff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.3s;
+  }
+  .btn:hover { background: #00d4ff22; }
+  .btn.listening {
+    border-color: #ff4444;
+    color: #ff4444;
+    animation: pulse 0.5s infinite;
+  }
+  .api-section {
+    width: 92%;
+    margin-bottom: 10px;
+  }
+  #api-key {
+    width: 100%;
+    background: #000;
+    border: 1px solid #0066ff;
+    color: #aaa;
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    outline: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">⚡ J.A.R.V.I.S</div>
+
+<div class="arc-container">
+  <div class="arc arc1"></div>
+  <div class="arc arc2"></div>
+  <div class="arc arc3"></div>
+  <div class="center-dot"></div>
+</div>
+
+<div class="status" id="status">SYSTEM ONLINE</div>
+
+<div class="api-section">
+  <input type="password" id="api-key" placeholder="🔑 Paste your Gemini API key here...">
+</div>
+
+<div id="chat-box">
+  <div class="msg-jarvis">🤖 JARVIS: Good day. I am J.A.R.V.I.S. How may I assist you?</div>
+</div>
+
+<div class="input-area">
+  <input type="text" id="user-input" placeholder="Type your command..." onkeypress="if(event.key==='Enter')sendMessage()">
+  <button class="btn" onclick="sendMessage()">➤</button>
+  <button class="btn" id="mic-btn" onclick="startVoice()">🎤</button>
+</div>
+
+<script>
+const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent";
+
+function getKey() {
+  return document.getElementById('api-key').value.trim();
+}
+
+function addMessage(text, sender) {
+  const box = document.getElementById('chat-box');
+  const div = document.createElement('div');
+  div.className = sender === 'jarvis' ? 'msg-jarvis' : 'msg-user';
+  div.textContent = sender === 'jarvis' ? '🤖 JARVIS: ' + text : '👤 You: ' + text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function setStatus(text) {
+  document.getElementById('status').textContent = text;
+}
+
+async function sendMessage() {
+  const input = document.getElementById('user-input');
+  const text = input.value.trim();
+  if (!text) return;
+  const key = getKey();
+  if (!key) { alert('Please paste your Gemini API key first!'); return; }
+  input.value = '';
+  addMessage(text, 'user');
+  setStatus('PROCESSING...');
+  try {
+    const res = await fetch(API_URL + '?key=' + key, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{
+          parts: [{ text: 'You are JARVIS, the AI assistant from Iron Man. Be helpful, smart, and slightly formal. User says: ' + text }]
+        }]
+      })
+    });
+    const data = await res.json();
+    const reply = data.candidates[0].content.parts[0].text;
+    addMessage(reply, 'jarvis');
