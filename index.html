@@ -1,3 +1,19 @@
+The file is open for editing! 🎉
+
+Now we need to find the API URL line. 
+
+## ✅ Do this:
+
+1. Tap anywhere in the code
+2. **Long press** → tap **"Select All"**
+3. Then **delete everything**
+4. Paste the new fixed code below 👇
+
+---
+
+Copy this **entire new code:**
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,139 +56,47 @@
     border: 2px solid transparent;
     animation: rotate 3s linear infinite;
   }
-  .arc1 {
-    width: 200px; height: 200px;
-    border-top-color: #00d4ff;
-    border-right-color: #00d4ff;
-    animation-duration: 3s;
-  }
-  .arc2 {
-    width: 160px; height: 160px;
-    top: 20px; left: 20px;
-    border-bottom-color: #0066ff;
-    border-left-color: #0066ff;
-    animation-duration: 2s;
-    animation-direction: reverse;
-  }
-  .arc3 {
-    width: 120px; height: 120px;
-    top: 40px; left: 40px;
-    border-top-color: #00ffcc;
-    animation-duration: 1.5s;
-  }
-  .center-dot {
-    position: absolute;
-    width: 40px; height: 40px;
-    top: 80px; left: 80px;
-    background: radial-gradient(circle, #00d4ff, #0066ff);
-    border-radius: 50%;
-    box-shadow: 0 0 30px #00d4ff;
-  }
-  @keyframes rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-  .status {
-    font-size: 13px;
-    letter-spacing: 3px;
-    color: #00ffcc;
-    margin-bottom: 10px;
-  }
-  #chat-box {
-    width: 92%;
-    height: 220px;
-    overflow-y: auto;
-    background: rgba(0, 212, 255, 0.05);
-    border: 1px solid #00d4ff33;
-    border-radius: 10px;
-    padding: 10px;
-    margin-bottom: 10px;
-    font-size: 13px;
-  }
+  .arc1 { width: 200px; height: 200px; border-top-color: #00d4ff; border-right-color: #00d4ff; animation-duration: 3s; }
+  .arc2 { width: 160px; height: 160px; top: 20px; left: 20px; border-bottom-color: #0066ff; border-left-color: #0066ff; animation-duration: 2s; animation-direction: reverse; }
+  .arc3 { width: 120px; height: 120px; top: 40px; left: 40px; border-top-color: #00ffcc; animation-duration: 1.5s; }
+  .center-dot { position: absolute; width: 40px; height: 40px; top: 80px; left: 80px; background: radial-gradient(circle, #00d4ff, #0066ff); border-radius: 50%; box-shadow: 0 0 30px #00d4ff; }
+  @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .status { font-size: 13px; letter-spacing: 3px; color: #00ffcc; margin-bottom: 10px; }
+  #chat-box { width: 92%; height: 220px; overflow-y: auto; background: rgba(0,212,255,0.05); border: 1px solid #00d4ff33; border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 13px; }
   .msg-jarvis { color: #00d4ff; margin: 6px 0; }
   .msg-user { color: #ffffff; margin: 6px 0; text-align: right; }
-  .input-area {
-    width: 92%;
-    display: flex;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  #user-input {
-    flex: 1;
-    background: #000;
-    border: 1px solid #00d4ff;
-    color: #00d4ff;
-    padding: 10px;
-    border-radius: 8px;
-    font-family: 'Courier New', monospace;
-    font-size: 14px;
-    outline: none;
-  }
-  .btn {
-    background: transparent;
-    border: 1px solid #00d4ff;
-    color: #00d4ff;
-    padding: 10px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 18px;
-    transition: all 0.3s;
-  }
-  .btn:hover { background: #00d4ff22; }
-  .btn.listening {
-    border-color: #ff4444;
-    color: #ff4444;
-    animation: pulse 0.5s infinite;
-  }
-  .api-section {
-    width: 92%;
-    margin-bottom: 10px;
-  }
-  #api-key {
-    width: 100%;
-    background: #000;
-    border: 1px solid #0066ff;
-    color: #aaa;
-    padding: 8px;
-    border-radius: 8px;
-    font-size: 12px;
-    outline: none;
-  }
+  .input-area { width: 92%; display: flex; gap: 8px; margin-bottom: 10px; }
+  #user-input { flex: 1; background: #000; border: 1px solid #00d4ff; color: #00d4ff; padding: 10px; border-radius: 8px; font-family: 'Courier New', monospace; font-size: 14px; outline: none; }
+  .btn { background: transparent; border: 1px solid #00d4ff; color: #00d4ff; padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 18px; transition: all 0.3s; }
+  .btn.listening { border-color: #ff4444; color: #ff4444; animation: pulse 0.5s infinite; }
+  .api-section { width: 92%; margin-bottom: 10px; }
+  #api-key { width: 100%; background: #000; border: 1px solid #0066ff; color: #aaa; padding: 8px; border-radius: 8px; font-size: 12px; outline: none; }
 </style>
 </head>
 <body>
-
 <div class="header">⚡ J.A.R.V.I.S</div>
-
 <div class="arc-container">
   <div class="arc arc1"></div>
   <div class="arc arc2"></div>
   <div class="arc arc3"></div>
   <div class="center-dot"></div>
 </div>
-
 <div class="status" id="status">SYSTEM ONLINE</div>
-
 <div class="api-section">
   <input type="password" id="api-key" placeholder="🔑 Paste your Gemini API key here...">
 </div>
-
 <div id="chat-box">
   <div class="msg-jarvis">🤖 JARVIS: Good day. I am J.A.R.V.I.S. How may I assist you?</div>
 </div>
-
 <div class="input-area">
   <input type="text" id="user-input" placeholder="Type your command..." onkeypress="if(event.key==='Enter')sendMessage()">
   <button class="btn" onclick="sendMessage()">➤</button>
   <button class="btn" id="mic-btn" onclick="startVoice()">🎤</button>
 </div>
-
 <script>
-const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent";
+const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent";
 
-function getKey() {
-  return document.getElementById('api-key').value.trim();
-}
+function getKey() { return document.getElementById('api-key').value.trim(); }
 
 function addMessage(text, sender) {
   const box = document.getElementById('chat-box');
@@ -183,9 +107,7 @@ function addMessage(text, sender) {
   box.scrollTop = box.scrollHeight;
 }
 
-function setStatus(text) {
-  document.getElementById('status').textContent = text;
-}
+function setStatus(text) { document.getElementById('status').textContent = text; }
 
 async function sendMessage() {
   const input = document.getElementById('user-input');
@@ -201,11 +123,48 @@ async function sendMessage() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        contents: [{
-          parts: [{ text: 'You are JARVIS, the AI assistant from Iron Man. Be helpful, smart, and slightly formal. User says: ' + text }]
-        }]
+        contents: [{ parts: [{ text: 'You are JARVIS, the AI assistant from Iron Man. Be helpful, smart, and slightly formal. User says: ' + text }] }]
       })
     });
     const data = await res.json();
     const reply = data.candidates[0].content.parts[0].text;
     addMessage(reply, 'jarvis');
+    speak(reply);
+    setStatus('SYSTEM ONLINE');
+  } catch(e) {
+    addMessage('System error. Check your API key.', 'jarvis');
+    setStatus('ERROR');
+  }
+}
+
+function speak(text) {
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.rate = 0.9; utter.pitch = 0.8; utter.volume = 1;
+  speechSynthesis.speak(utter);
+}
+
+function startVoice() {
+  const btn = document.getElementById('mic-btn');
+  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+    alert('Voice not supported. Try Chrome!'); return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const recognition = new SR();
+  recognition.lang = 'en-US';
+  recognition.start();
+  btn.classList.add('listening');
+  setStatus('🎤 LISTENING...');
+  recognition.onresult = (e) => {
+    const text = e.results[0][0].transcript;
+    document.getElementById('user-input').value = text;
+    btn.classList.remove('listening');
+    sendMessage();
+  };
+  recognition.onerror = () => { btn.classList.remove('listening'); setStatus('SYSTEM ONLINE'); };
+}
+</script>
+</body>
+</html>
+```
+
+---
